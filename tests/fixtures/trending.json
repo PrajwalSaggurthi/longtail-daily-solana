@@ -1,0 +1,270 @@
+{
+ "data": [
+  {
+   "id": "solana_b8dLcukC7edhDQ7cn5d4gEYkbUrMWeWQLGsCmrG6dLaY",
+   "type": "pool",
+   "attributes": {
+    "address": "b8dLcukC7edhDQ7cn5d4gEYkbUrMWeWQLGsCmrG6dLaY",
+    "name": "NOVA / SOL",
+    "pool_created_at": "2026-11-15T20:00:00Z",
+    "base_token_price_usd": "1.750287",
+    "fdv_usd": "13440000",
+    "market_cap_usd": null,
+    "reserve_in_usd": "480000",
+    "volume_usd": {
+     "h1": "1",
+     "h6": "2",
+     "h24": "900000"
+    },
+    "price_change_percentage": {
+     "m5": "0.1",
+     "h1": "1.0",
+     "h6": "2.0",
+     "h24": "12.4"
+    }
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_MASi45ub7Qe4ZE36UT5G6cU4ud8Fhhe4deS4F3cw9KTA",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_dkuVKnRyjP2WPBg8Y4ErK9pGSSxY6BVScJy9uUxcJnTP",
+   "type": "pool",
+   "attributes": {
+    "address": "dkuVKnRyjP2WPBg8Y4ErK9pGSSxY6BVScJy9uUxcJnTP",
+    "name": "PIXL / SOL",
+    "pool_created_at": "2026-11-28T08:00:00Z",
+    "base_token_price_usd": "1.365478",
+    "fdv_usd": "1020000",
+    "market_cap_usd": null,
+    "reserve_in_usd": "60000",
+    "volume_usd": {
+     "h1": "1",
+     "h6": "2",
+     "h24": "300000"
+    },
+    "price_change_percentage": {
+     "m5": "0.1",
+     "h1": "1.0",
+     "h6": "2.0",
+     "h24": "180.5"
+    }
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_VKf58ZTBqNAYT3j5qcdsyuMNmPfYetW5v6JXmj54omLi",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_7XhS4D5EVB8Nf471dAb7Qg25xEgRAhHPfQX88wYWXXL6",
+   "type": "pool",
+   "attributes": {
+    "address": "7XhS4D5EVB8Nf471dAb7Qg25xEgRAhHPfQX88wYWXXL6",
+    "name": "RUGZ / SOL",
+    "pool_created_at": "2026-11-30T00:00:00Z",
+    "base_token_price_usd": "0.288321",
+    "fdv_usd": "2240000",
+    "market_cap_usd": null,
+    "reserve_in_usd": "80000",
+    "volume_usd": {
+     "h1": "1",
+     "h6": "2",
+     "h24": "250000"
+    },
+    "price_change_percentage": {
+     "m5": "0.1",
+     "h1": "1.0",
+     "h6": "2.0",
+     "h24": "320.0"
+    }
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_Acc921toi7ap9UxDuxE2HEKZGqeMHbTv94pPzWjeuzaT",
+   "type": "pool",
+   "attributes": {
+    "address": "Acc921toi7ap9UxDuxE2HEKZGqeMHbTv94pPzWjeuzaT",
+    "name": "THIN / SOL",
+    "pool_created_at": "2026-11-24T04:00:00Z",
+    "base_token_price_usd": "1.654297",
+    "fdv_usd": "63000",
+    "market_cap_usd": null,
+    "reserve_in_usd": "3000",
+    "volume_usd": {
+     "h1": "1",
+     "h6": "2",
+     "h24": "40000"
+    },
+    "price_change_percentage": {
+     "m5": "0.1",
+     "h1": "1.0",
+     "h6": "2.0",
+     "h24": "900.0"
+    }
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_ti6vj8RsnqDXyCUshN6toSWSp6oBB92AezWtiAgufXjP",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_2qz5VMgZfZDmJVZbtXZGmayyHczDvV9T8SVM5jGU5EjL",
+   "type": "pool",
+   "attributes": {
+    "address": "2qz5VMgZfZDmJVZbtXZGmayyHczDvV9T8SVM5jGU5EjL",
+    "name": "DUMP / SOL",
+    "pool_created_at": "2026-11-26T06:00:00Z",
+    "base_token_price_usd": "1.567894",
+    "fdv_usd": "3480000",
+    "market_cap_usd": null,
+    "reserve_in_usd": "120000",
+    "volume_usd": {
+     "h1": "1",
+     "h6": "2",
+     "h24": "200000"
+    },
+    "price_change_percentage": {
+     "m5": "0.1",
+     "h1": "1.0",
+     "h6": "2.0",
+     "h24": "-65.2"
+    }
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_KZ58sFy76HJ3zrCJq9uUwkuHSAbZdYmM6J4tmCUz5J2h",
+   "type": "pool",
+   "attributes": {
+    "address": "KZ58sFy76HJ3zrCJq9uUwkuHSAbZdYmM6J4tmCUz5J2h",
+    "name": "<script>alert(1)</script> / SOL",
+    "pool_created_at": "2026-11-28T18:00:00Z",
+    "base_token_price_usd": "0.177223",
+    "fdv_usd": "520000",
+    "market_cap_usd": null,
+    "reserve_in_usd": "40000",
+    "volume_usd": {
+     "h1": "1",
+     "h6": "2",
+     "h24": "60000"
+    },
+    "price_change_percentage": {
+     "m5": "0.1",
+     "h1": "1.0",
+     "h6": "2.0",
+     "h24": "5.1"
+    }
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    }
+   }
+  },
+  {
+   "id": "solana_2oZcDZXGV7juiUjYbvySZLmEFNDvynoh9SP4v915hpyH",
+   "type": "pool",
+   "attributes": {
+    "address": "2oZcDZXGV7juiUjYbvySZLmEFNDvynoh9SP4v915hpyH",
+    "name": "TAX / SOL",
+    "pool_created_at": "2026-11-29T04:00:00Z",
+    "base_token_price_usd": "0.861538",
+    "fdv_usd": "540000",
+    "market_cap_usd": null,
+    "reserve_in_usd": "90000",
+    "volume_usd": {
+     "h1": "1",
+     "h6": "2",
+     "h24": "120000"
+    },
+    "price_change_percentage": {
+     "m5": "0.1",
+     "h1": "1.0",
+     "h6": "2.0",
+     "h24": "20.3"
+    }
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    }
+   }
+  }
+ ]
+}

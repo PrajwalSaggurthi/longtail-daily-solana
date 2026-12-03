@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_paHQ9fuhZJy8nQFYzyYS2B1YkVSLoATPRM8vN1MqNvS8",
+  "type": "token",
+  "attributes": {
+   "address": "paHQ9fuhZJy8nQFYzyYS2B1YkVSLoATPRM8vN1MqNvS8",
+   "name": "FRSH",
+   "symbol": "FRSH",
+   "decimals": 6,
+   "price_usd": "1.826856",
+   "fdv_usd": "1100000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "55000",
+   "volume_usd": {
+    "h24": "20000"
+   }
+  }
+ }
+}

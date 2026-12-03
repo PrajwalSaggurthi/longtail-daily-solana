@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Daily - {{ date }}</title>
+<meta name="description" content="Daily brief on small-cap Solana tokens: movers, new and risky pools, healthiest long-tail.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#5a5a55;--card:#fff;--line:#dcd9d0;--acc:#0b5cad;--bad:#a32020;--badbg:#fdeceb;--ok:#1b6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--fg:#ecebe6;--mut:#a9a89f;--card:#1e1e1b;--line:#3a3a35;--acc:#7db6f0;--bad:#ff9b94;--badbg:#3a1f1d;--ok:#7fd69c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:46rem;margin:0 auto;padding:0 1rem}
+header{padding-top:2rem}
+h1{font-size:1.9rem;margin:.2rem 0}
+h2{margin-top:2.5rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}
+h3{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
+p.lead,p.desc,.mut{color:var(--mut)}
+.banner{background:var(--badbg);border-left:4px solid var(--bad);padding:.6rem .9rem;margin:1rem 0}
+a{color:var(--acc)} a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a.src{text-decoration:underline dotted;text-underline-offset:3px}
+article{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.9rem 1rem;margin:.9rem 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.4rem 1rem;margin:.7rem 0 0}
+dt{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+dd{margin:0;font-weight:600}
+code{font-size:.85rem;overflow-wrap:anywhere}
+ul.flags{margin:.7rem 0 0;padding-left:1.2rem;color:var(--bad)}
+.ok{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--line);padding:.35rem .4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+footer{padding-bottom:3rem;color:var(--mut);font-size:.9rem}
+:target{outline:3px solid var(--acc);background:var(--card)}
+</style>
+</head>
+<body>
+<header>
+<p class="mut">Daily market brief, small-cap Solana</p>
+<h1>Long Tail Daily - {{ date }}</h1>
+<p class="lead">What moved, what is new and shaky, and what looks clean. Built from CoinGecko on-chain data and Solana RPC. Underlined numbers link to their source below.</p>
+{% if banner %}<p class="banner" role="note">{{ banner }}</p>{% endif %}
+<nav aria-label="Sections"><a href="#movers">Movers</a> | <a href="#risky">New and risky</a> | <a href="#healthy">Healthiest</a> | <a href="#method">Method</a> | <a href="#sources">Sources</a></nav>
+</header>
+<main>
+{% for key, title, desc, entries in sections %}
+<section id="{{ key }}" aria-labelledby="h-{{ key }}">
+<h2 id="h-{{ key }}">{{ title }}</h2>
+<p class="desc">{{ desc }}</p>
+{% for e in entries %}
+<article>
+<h3>{{ e.name }}</h3>
+<code>{{ e.mint }}</code>
+<dl>
+<div><dt>Liquidity</dt><dd>{{ fact(e.liquidity, fmt_usd, e.pool_src) }}</dd></div>
+<div><dt>24h volume</dt><dd>{{ fact(e.volume24, fmt_usd, e.pool_src) }}</dd></div>
+<div><dt>24h change</dt><dd>{{ fact(e.change24, fmt_pct, e.pool_src) }}</dd></div>
+<div><dt>Price</dt><dd>{{ fact(e.price, fmt_price, e.token_src or e.pool_src) }}</dd></div>
+<div><dt>FDV</dt><dd>{{ fact(e.fdv, fmt_usd, e.token_src or e.pool_src) }}</dd></div>
+<div><dt>Pool age</dt><dd><a class="src" href="#{{ e.pool_src }}">{{ age_text(e, now) }}</a></dd></div>
+</dl>
+{% if e.rpc %}
+<p class="mut">Mint authority: <strong>{{ "LIVE" if e.rpc.mint_authority else "none" }}</strong>;
+freeze authority: <strong>{{ "SET" if e.rpc.freeze_authority else "none" }}</strong>;
+Token-2022: {{ "yes" if e.rpc.token_2022 else "no" }}{% if e.rpc.extensions %} ({{ e.rpc.extensions|join(", ") }}){% endif %}
+<a class="src" href="#{{ e.rpc_src }}">[{{ e.rpc_src }}]</a></p>
+{% else %}
+<p class="mut">On-chain authority checks: not available ({{ e.rpc_error or "not run for this token" }}){% if e.rpc_src %} <a class="src" href="#{{ e.rpc_src }}">[{{ e.rpc_src }}]</a>{% endif %}.</p>
+{% endif %}
+{% if e.flags %}<ul class="flags">{% for code, text in e.flags %}<li><strong>{{ code|replace("_", " ") }}</strong>: {{ text }}</li>{% endfor %}</ul>
+{% elif e.rpc %}<p class="ok">No red flags raised.</p>{% endif %}
+</article>
+{% else %}
+<p>{{ empty }}</p>
+{% endfor %}
+</section>
+{% endfor %}
+<section id="method" aria-labelledby="h-method">
+<h2 id="h-method">Method</h2>
+<ul>
+<li><strong>Candidates.</strong> Trending and new Solana pools are merged per token (deepest pool kept). {{ checked }} tokens got token and RPC lookups; the rest are judged on pool data only and say so.</li>
+<li><strong>Liquidity floor ${{ "{:,.0f}".format(th.liquidity_floor) }}.</strong> Below it, a large percentage move is mostly noise from a few small trades. Movers need the floor; thinner pools get a thin-liquidity flag.</li>
+<li><strong>Wash-like at {{ th.wash_ratio|int }}x.</strong> 24h volume at least {{ th.wash_ratio|int }}x pool liquidity is rare for real trading and a common wash-trading pattern.</li>
+<li><strong>Very young under {{ th.young_hours|int }}h.</strong> Almost no price history; easy to misread.</li>
+<li><strong>Mint authority live / freeze authority set.</strong> The issuer can still create supply or freeze holders. Read from the token mint account via Solana RPC (getAccountInfo, jsonParsed).</li>
+<li><strong>Token-2022 extensions</strong> permanentDelegate, transferHook and transferFeeConfig can move or tax holder funds, so they are flagged.</li>
+<li><strong>Healthiest</strong> means on-chain facts were fetched and no flag was raised, ranked by liquidity. It does not mean safe.</li>
+</ul>
+</section>
+<section id="sources" aria-labelledby="h-sources">
+<h2 id="h-sources">Sources</h2>
+<p class="desc">Every fetch behind this edition. Times are UTC.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Kind</th><th scope="col">Endpoint</th><th scope="col">Params</th><th scope="col">fetched_at</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for s in sources %}<tr id="{{ s.id }}"><th scope="row">{{ s.id }}</th><td>{{ s.kind }}</td><td>{{ s.endpoint }}</td><td>{% for k, v in s.params.items() %}{{ k }}={{ v }}{% if not loop.last %}, {% endif %}{% else %}-{% endfor %}</td><td>{{ s.fetched_at }}</td><td>{{ s.status }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+</section>
+</main>
+<footer>
+<p><strong>Information only, not financial advice.</strong> Nothing here is a recommendation to buy, sell or hold any token, and nothing is a prediction. Data comes from third parties, may be wrong or stale, and flags are heuristics. Do your own research.</p>
+</footer>
+</body>
+</html>

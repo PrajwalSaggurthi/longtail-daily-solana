@@ -1,0 +1,24 @@
+{
+ "context": {
+  "slot": 1
+ },
+ "value": {
+  "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "data": {
+   "program": "spl-token",
+   "parsed": {
+    "type": "mint",
+    "info": {
+     "decimals": 6,
+     "supply": "1000000000000000",
+     "isInitialized": true,
+     "mintAuthority": null,
+     "freezeAuthority": null
+    }
+   },
+   "space": 82
+  },
+  "lamports": 1,
+  "executable": false
+ }
+}

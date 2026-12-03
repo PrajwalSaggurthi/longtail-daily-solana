@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_5pZzb6ja5ppXHt5wHGoqEFpiWYwR5XkKr3ghiD5fANHi",
+  "type": "token",
+  "attributes": {
+   "address": "5pZzb6ja5ppXHt5wHGoqEFpiWYwR5XkKr3ghiD5fANHi",
+   "name": "WASH",
+   "symbol": "WASH",
+   "decimals": 6,
+   "price_usd": "1.162987",
+   "fdv_usd": "234000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "28600",
+   "volume_usd": {
+    "h24": "2600000"
+   }
+  }
+ }
+}

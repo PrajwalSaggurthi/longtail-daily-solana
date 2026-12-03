@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_kZahsxwE6JzGRSiVULwux293UnqztXeY15SuawWVGs7F",
+  "type": "token",
+  "attributes": {
+   "address": "kZahsxwE6JzGRSiVULwux293UnqztXeY15SuawWVGs7F",
+   "name": "GHST",
+   "symbol": "GHST",
+   "decimals": 6,
+   "price_usd": "1.580995",
+   "fdv_usd": "175000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "38500",
+   "volume_usd": {
+    "h24": "50000"
+   }
+  }
+ }
+}

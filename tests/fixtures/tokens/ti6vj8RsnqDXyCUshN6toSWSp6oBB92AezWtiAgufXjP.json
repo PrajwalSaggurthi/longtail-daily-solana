@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_ti6vj8RsnqDXyCUshN6toSWSp6oBB92AezWtiAgufXjP",
+  "type": "token",
+  "attributes": {
+   "address": "ti6vj8RsnqDXyCUshN6toSWSp6oBB92AezWtiAgufXjP",
+   "name": "THIN",
+   "symbol": "THIN",
+   "decimals": 6,
+   "price_usd": "1.654297",
+   "fdv_usd": "63000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "3300",
+   "volume_usd": {
+    "h24": "40000"
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "context": {
+  "slot": 1
+ },
+ "value": {
+  "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+  "data": {
+   "program": "spl-token",
+   "parsed": {
+    "type": "mint",
+    "info": {
+     "decimals": 6,
+     "supply": "1000000000000000",
+     "isInitialized": true,
+     "mintAuthority": null,
+     "freezeAuthority": null,
+     "extensions": [
+      {
+       "extension": "transferFeeConfig",
+       "state": {}
+      }
+     ]
+    }
+   },
+   "space": 82
+  },
+  "lamports": 1,
+  "executable": false
+ }
+}

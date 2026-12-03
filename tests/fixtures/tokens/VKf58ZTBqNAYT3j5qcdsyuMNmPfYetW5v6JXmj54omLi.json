@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_VKf58ZTBqNAYT3j5qcdsyuMNmPfYetW5v6JXmj54omLi",
+  "type": "token",
+  "attributes": {
+   "address": "VKf58ZTBqNAYT3j5qcdsyuMNmPfYetW5v6JXmj54omLi",
+   "name": "PIXL",
+   "symbol": "PIXL",
+   "decimals": 6,
+   "price_usd": "1.365478",
+   "fdv_usd": "1020000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "66000",
+   "volume_usd": {
+    "h24": "300000"
+   }
+  }
+ }
+}

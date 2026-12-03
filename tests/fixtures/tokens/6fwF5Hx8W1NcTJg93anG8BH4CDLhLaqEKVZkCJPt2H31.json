@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31",
+  "type": "token",
+  "attributes": {
+   "address": "6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31",
+   "name": "TAX",
+   "symbol": "TAX",
+   "decimals": 6,
+   "price_usd": "0.861538",
+   "fdv_usd": "540000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "99000",
+   "volume_usd": {
+    "h24": "120000"
+   }
+  }
+ }
+}

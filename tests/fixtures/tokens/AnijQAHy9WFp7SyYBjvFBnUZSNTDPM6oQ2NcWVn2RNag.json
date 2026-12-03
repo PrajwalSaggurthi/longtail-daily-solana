@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
+  "type": "token",
+  "attributes": {
+   "address": "AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
+   "name": "<script>alert(1)</script>",
+   "symbol": "<script>alert(1)</script>",
+   "decimals": 6,
+   "price_usd": "0.177223",
+   "fdv_usd": "520000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "44000",
+   "volume_usd": {
+    "h24": "60000"
+   }
+  }
+ }
+}

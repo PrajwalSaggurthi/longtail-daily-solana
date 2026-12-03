@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS",
+  "type": "token",
+  "attributes": {
+   "address": "FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS",
+   "name": "RUGZ",
+   "symbol": "RUGZ",
+   "decimals": 6,
+   "price_usd": "0.288321",
+   "fdv_usd": "2240000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "88000",
+   "volume_usd": {
+    "h24": "250000"
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_6jvRxZjKfGmK3WCBJV1HQNcMG3yLEPC1NR6XJZiDGZr1",
+  "type": "token",
+  "attributes": {
+   "address": "6jvRxZjKfGmK3WCBJV1HQNcMG3yLEPC1NR6XJZiDGZr1",
+   "name": "BABY",
+   "symbol": "BABY",
+   "decimals": 6,
+   "price_usd": "0.858546",
+   "fdv_usd": "810000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "33000",
+   "volume_usd": {
+    "h24": "100000"
+   }
+  }
+ }
+}
