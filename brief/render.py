@@ -7,7 +7,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
 
-from .analyze import Entry, Thresholds, age_hours
+from .analyze import Entry, Thresholds, age_hours, short_mint
 from .sources import Sources
 
 SECTIONS = (
@@ -40,13 +40,33 @@ def fact(v: float | None, fmt, sid: str | None) -> Markup:
     return Markup("n/a") if v is None else _link(fmt(v), sid)
 
 
-def short_mint(m: str) -> str:
-    return f"{m[:4]}\u2026{m[-4:]}" if len(m) > 12 else m
-
-
 def age_text(e: Entry, now) -> str:
     a = age_hours(e.created_at, now)
     return "n/a" if a is None else (f"{a:.0f}h" if a < 72 else f"{a / 24:.0f}d")
+
+
+def flag_html(e: Entry, code: str, text: str) -> Markup:
+    """Flag text; copycat flags link each listed mint to its Sources entry."""
+    if code != "copycat_name":
+        return Markup(escape(text))
+    out = Markup(escape(text))
+    for m, sid in e.copycat_group:
+        sm = short_mint(m)
+        out = out.replace(sm, _link(sm, sid), 1) if sid else out
+    return out
+
+
+def flag_md(e: Entry, code: str, text: str) -> str:
+    if code == "copycat_name":
+        for m, sid in e.copycat_group:
+            text = text.replace(short_mint(m), f"{short_mint(m)} [{sid}]", 1)
+    return text
+
+
+def copycats(sections: dict[str, list[Entry]]) -> list[Entry]:
+    """Shown entries that carry a copycat flag (for the Copycats subsection)."""
+    seen = {e.mint: e for v in sections.values() for e in v if any(c == "copycat_name" for c, _ in e.flags)}
+    return list(seen.values())
 
 
 def md_text(s: str) -> str:
@@ -73,13 +93,13 @@ def ctx(date: str, sections: dict[str, list[Entry]], th: Thresholds, src: Source
     mints = list({e.mint: e for v in sections.values() for e in v}.values())
     return {"date": date, "mints": mints, "sections": [(k, t, d, sections[k]) for k, t, d in SECTIONS], "th": th,
             "sources": src.items, "now": now, "banner": banner, "checked": checked,
-            "fmt_usd": fmt_usd, "fmt_price": fmt_price, "fmt_pct": fmt_pct}
+            "copycats": copycats(sections), "fmt_usd": fmt_usd, "fmt_price": fmt_price, "fmt_pct": fmt_pct}
 
 
 def render_html(c: dict) -> str:
     env = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"),
                       autoescape=select_autoescape(["html", "j2"], default=True))
-    env.globals.update(fact=fact, short_mint=short_mint, age_text=age_text, empty=EMPTY)
+    env.globals.update(fact=fact, flag_html=flag_html, short_mint=short_mint, age_text=age_text, empty=EMPTY)
     return env.get_template("index.html.j2").render(**c)
 
 
@@ -92,6 +112,11 @@ def render_md(c: dict) -> str:
           "Numbers carry a source id like [S3]; see Sources at the bottom.", ""]
     for key, title, desc, entries in c["sections"]:
         L += [f"## {title}", "", desc, ""]
+        if key == "risky" and c["copycats"]:
+            L += ["### Copycats", "", "Different tokens in this edition sharing a symbol or name. A signal that a name may be borrowed, "
+                  "not proof: tickers are reused legitimately.", ""]
+            L += [f"- {md_text(e.name)} (`{e.mint}`): {flag_md(e, 'copycat_name', dict(e.flags)['copycat_name'])}" for e in c["copycats"]]
+            L.append("")
         if not entries:
             L += [EMPTY, ""]
         for e in entries:
@@ -109,8 +134,8 @@ def render_md(c: dict) -> str:
             else:
                 L.append(f"- On-chain authority checks: not available ({md_text(e.rpc_error or 'not run')})"
                          + (f" [{e.rpc_src}]" if e.rpc_src else ""))
-            for _, t in e.flags:
-                L.append(f"- FLAG: {t}")
+            for c_, t in e.flags:
+                L.append(f"- FLAG: {flag_md(e, c_, t)}")
             L.append("")
     L += ["## Method", "",
           f"- Liquidity floor for Movers and the thin-liquidity flag: ${th.liquidity_floor:,.0f}. Below it, percentage moves are mostly noise.",
@@ -119,6 +144,9 @@ def render_md(c: dict) -> str:
           "- Mint authority live / freeze authority set: the issuer can still mint or freeze. Read from the mint account via Solana RPC.",
           "- Token-2022 extensions permanentDelegate, transferHook, transferFeeConfig: can move or tax holder funds.",
           f"- Candidates: trending and new pools are merged per mint; {c['checked']} of them got token and RPC lookups, including every token shown above. Others are not shown.",
+          "- Copycat name: two or more different base-token mints in the edition share a symbol or a token name (case-insensitive, "
+          f"trimmed). Only base tokens are compared, so SOL or USDC as a quote token never matches. If one has at least {th.original_liq_ratio:g}x the "
+          "liquidity of the next and the oldest pool it is labelled likely original and the rest possible copycat. This is a signal, not an accusation.",
           "- Healthiest: on-chain facts fetched and zero flags. Ranked by liquidity.", "", "## Sources", "",
           "| id | kind | endpoint | params | fetched_at | status |", "|---|---|---|---|---|---|"]
     for s in c["sources"]:

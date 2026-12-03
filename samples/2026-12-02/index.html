@@ -50,6 +50,7 @@ footer{padding-bottom:3rem;color:var(--mut);font-size:.9rem}
 <h2 id="h-movers">Movers</h2>
 <p class="desc">Biggest 24h price moves among pools with at least the liquidity floor.</p>
 
+
 <article>
 <h3>RUGZ / SOL</h3>
 <code title="FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS">FA6C…SSSS</code> <span class="mut">2 pools (deepest shown)</span>
@@ -139,15 +140,15 @@ Token-2022: no
 <div><dt>Liquidity</dt><dd><a class="src" href="#S1" aria-label="$90,000, source S1">$90,000</a></dd></div>
 <div><dt>24h volume</dt><dd><a class="src" href="#S1" aria-label="$120,000, source S1">$120,000</a></dd></div>
 <div><dt>24h change</dt><dd><a class="src" href="#S1" aria-label="+20.3%, source S1">+20.3%</a></dd></div>
-<div><dt>Price</dt><dd><a class="src" href="#S23" aria-label="$0.861538, source S23">$0.861538</a></dd></div>
-<div><dt>FDV</dt><dd><a class="src" href="#S23" aria-label="$540,000, source S23">$540,000</a></dd></div>
+<div><dt>Price</dt><dd><a class="src" href="#S27" aria-label="$0.861538, source S27">$0.861538</a></dd></div>
+<div><dt>FDV</dt><dd><a class="src" href="#S27" aria-label="$540,000, source S27">$540,000</a></dd></div>
 <div><dt>Pool age</dt><dd><a class="src" href="#S1">3d</a></dd></div>
 </dl>
 
 <p class="mut">Mint authority: <strong>none</strong>;
 freeze authority: <strong>none</strong>;
 Token-2022: yes (transferFeeConfig)
-<a class="src" href="#S24">[S24]</a></p>
+<a class="src" href="#S28">[S28]</a></p>
 
 <ul class="flags"><li><strong>risky extension</strong>: Token-2022 extension transferFeeConfig is enabled.</li></ul>
 
@@ -158,6 +159,33 @@ Token-2022: yes (transferFeeConfig)
 <section id="risky" aria-labelledby="h-risky">
 <h2 id="h-risky">New and risky</h2>
 <p class="desc">Pools from the new-pools list that trip at least one red flag. A flag is a reason to look closer, not a verdict.</p>
+<div id="copycats">
+<h3>Copycats</h3>
+<p class="desc">Different tokens in this edition sharing a symbol or name. A signal that a name may be borrowed, not proof: tickers are reused legitimately.</p>
+<ul><li>nova / SOL <code title="7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU">7xKX…gAsU</code>: copycat name: 2 tokens use symbol NOVA (mints <a class="src" href="#S1" aria-label="MASi…9KTA, source S1">MASi…9KTA</a>, <a class="src" href="#S2" aria-label="7xKX…gAsU, source S2">7xKX…gAsU</a>). Signal only, not proof: another token with this symbol has much more liquidity and an older pool, so this one is a possible copycat.</li>
+</ul>
+</div>
+
+<article>
+<h3>nova / SOL</h3>
+<code title="7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU">7xKX…gAsU</code>
+<dl>
+<div><dt>Liquidity</dt><dd><a class="src" href="#S2" aria-label="$30,000, source S2">$30,000</a></dd></div>
+<div><dt>24h volume</dt><dd><a class="src" href="#S2" aria-label="$40,000, source S2">$40,000</a></dd></div>
+<div><dt>24h change</dt><dd><a class="src" href="#S2" aria-label="+3.0%, source S2">+3.0%</a></dd></div>
+<div><dt>Price</dt><dd><a class="src" href="#S25" aria-label="$0.01, source S25">$0.01</a></dd></div>
+<div><dt>FDV</dt><dd><a class="src" href="#S25" aria-label="$90,000, source S25">$90,000</a></dd></div>
+<div><dt>Pool age</dt><dd><a class="src" href="#S2">3h</a></dd></div>
+</dl>
+
+<p class="mut">Mint authority: <strong>LIVE</strong>;
+freeze authority: <strong>none</strong>;
+Token-2022: no
+<a class="src" href="#S26">[S26]</a></p>
+
+<ul class="flags"><li><strong>mint authority</strong>: Mint authority is live: more supply can be created.</li><li><strong>very young</strong>: Pool is 3h old.</li><li><strong>copycat name</strong>: copycat name: 2 tokens use symbol NOVA (mints <a class="src" href="#S1" aria-label="MASi…9KTA, source S1">MASi…9KTA</a>, <a class="src" href="#S2" aria-label="7xKX…gAsU, source S2">7xKX…gAsU</a>). Signal only, not proof: another token with this symbol has much more liquidity and an older pool, so this one is a possible copycat.</li></ul>
+
+</article>
 
 <article>
 <h3>RUGZ / SOL</h3>
@@ -249,25 +277,6 @@ Token-2022: no
 <h2 id="h-healthy">Healthiest long-tail</h2>
 <p class="desc">Tokens with on-chain authority facts fetched and no red flag raised. This is the absence of known flags, not a safety guarantee.</p>
 
-<article>
-<h3>NOVA / SOL</h3>
-<code title="MASi45ub7Qe4ZE36UT5G6cU4ud8Fhhe4deS4F3cw9KTA">MASi…9KTA</code>
-<dl>
-<div><dt>Liquidity</dt><dd><a class="src" href="#S1" aria-label="$480,000, source S1">$480,000</a></dd></div>
-<div><dt>24h volume</dt><dd><a class="src" href="#S1" aria-label="$900,000, source S1">$900,000</a></dd></div>
-<div><dt>24h change</dt><dd><a class="src" href="#S1" aria-label="+12.4%, source S1">+12.4%</a></dd></div>
-<div><dt>Price</dt><dd><a class="src" href="#S3" aria-label="$1.75, source S3">$1.75</a></dd></div>
-<div><dt>FDV</dt><dd><a class="src" href="#S3" aria-label="$13,440,000, source S3">$13,440,000</a></dd></div>
-<div><dt>Pool age</dt><dd><a class="src" href="#S1">17d</a></dd></div>
-</dl>
-
-<p class="mut">Mint authority: <strong>none</strong>;
-freeze authority: <strong>none</strong>;
-Token-2022: no
-<a class="src" href="#S4">[S4]</a></p>
-
-<p class="ok">No red flags raised.</p>
-</article>
 
 <article>
 <h3>DUMP / SOL</h3>
@@ -329,17 +338,38 @@ Token-2022: no
 <p class="ok">No red flags raised.</p>
 </article>
 
+<article>
+<h3>&lt;script&gt;alert(1)&lt;/script&gt; / SOL</h3>
+<code title="AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag">Anij…RNag</code>
+<dl>
+<div><dt>Liquidity</dt><dd><a class="src" href="#S1" aria-label="$40,000, source S1">$40,000</a></dd></div>
+<div><dt>24h volume</dt><dd><a class="src" href="#S1" aria-label="$60,000, source S1">$60,000</a></dd></div>
+<div><dt>24h change</dt><dd><a class="src" href="#S1" aria-label="+5.1%, source S1">+5.1%</a></dd></div>
+<div><dt>Price</dt><dd><a class="src" href="#S23" aria-label="$0.177223, source S23">$0.177223</a></dd></div>
+<div><dt>FDV</dt><dd><a class="src" href="#S23" aria-label="$520,000, source S23">$520,000</a></dd></div>
+<div><dt>Pool age</dt><dd><a class="src" href="#S1">4d</a></dd></div>
+</dl>
+
+<p class="mut">Mint authority: <strong>none</strong>;
+freeze authority: <strong>none</strong>;
+Token-2022: no
+<a class="src" href="#S24">[S24]</a></p>
+
+<p class="ok">No red flags raised.</p>
+</article>
+
 </section>
 
 <section id="method" aria-labelledby="h-method">
 <h2 id="h-method">Method</h2>
 <ul>
-<li><strong>Candidates.</strong> Trending and new Solana pools are merged per token (deepest pool kept, pool count shown). 11 tokens got token and RPC lookups, including every token shown above.</li>
+<li><strong>Candidates.</strong> Trending and new Solana pools are merged per token (deepest pool kept, pool count shown). 13 tokens got token and RPC lookups, including every token shown above.</li>
 <li><strong>Liquidity floor $25,000.</strong> Below it, a large percentage move is mostly noise from a few small trades. Movers need the floor; thinner pools get a thin-liquidity flag.</li>
 <li><strong>Wash-like at 20x.</strong> 24h volume at least 20x pool liquidity is rare for real trading and a common wash-trading pattern.</li>
 <li><strong>Very young under 12h.</strong> Almost no price history; easy to misread.</li>
 <li><strong>Mint authority live / freeze authority set.</strong> The issuer can still create supply or freeze holders. Read from the token mint account via Solana RPC (getAccountInfo, jsonParsed).</li>
 <li><strong>Token-2022 extensions</strong> permanentDelegate, transferHook and transferFeeConfig can move or tax holder funds, so they are flagged.</li>
+<li><strong>Copycat name.</strong> Two or more different base-token mints in this edition share a symbol or a token name (case-insensitive, trimmed). Only base tokens are compared, so SOL or USDC as a quote token never matches. If one has at least 5x the liquidity of the next and the oldest pool it is labelled likely original and the others possible copycat. A signal, not an accusation.</li>
 <li><strong>Healthiest</strong> means on-chain facts were fetched and no flag was raised, ranked by liquidity. It does not mean safe.</li>
 </ul>
 </section>
@@ -354,10 +384,11 @@ Token-2022: no
 <tr><th scope="row">DUMP / SOL</th><td><code>9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc</code></td></tr>
 <tr><th scope="row">BABY / SOL</th><td><code>6jvRxZjKfGmK3WCBJV1HQNcMG3yLEPC1NR6XJZiDGZr1</code></td></tr>
 <tr><th scope="row">TAX / SOL</th><td><code>6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31</code></td></tr>
+<tr><th scope="row">nova / SOL</th><td><code>7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU</code></td></tr>
 <tr><th scope="row">FRSH / SOL</th><td><code>paHQ9fuhZJy8nQFYzyYS2B1YkVSLoATPRM8vN1MqNvS8</code></td></tr>
 <tr><th scope="row">WASH / SOL</th><td><code>5pZzb6ja5ppXHt5wHGoqEFpiWYwR5XkKr3ghiD5fANHi</code></td></tr>
-<tr><th scope="row">NOVA / SOL</th><td><code>MASi45ub7Qe4ZE36UT5G6cU4ud8Fhhe4deS4F3cw9KTA</code></td></tr>
 <tr><th scope="row">OKAY / SOL</th><td><code>cEo64oTVgq9ixKY4c9BXTNKLHppiHSiGLXcjS8BiB5EZ</code></td></tr>
+<tr><th scope="row">&lt;script&gt;alert(1)&lt;/script&gt; / SOL</th><td><code>AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag</code></td></tr>
 
 </tbody></table></div>
 <h3>Fetches</h3>
@@ -387,8 +418,12 @@ Token-2022: no
 <tr id="S20"><th scope="row">S20</th><td>fixture</td><td>fixture-rpc getAccountInfo</td><td>mint=9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc, encoding=jsonParsed</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
 <tr id="S21"><th scope="row">S21</th><td>fixture</td><td>fixture://coingecko/api/v3/onchain/networks/solana/tokens/kZahsxwE6JzGRSiVULwux293UnqztXeY15SuawWVGs7F</td><td>-</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
 <tr id="S22"><th scope="row">S22</th><td>fixture</td><td>fixture-rpc getAccountInfo</td><td>mint=kZahsxwE6JzGRSiVULwux293UnqztXeY15SuawWVGs7F, encoding=jsonParsed</td><td>2026-12-02T12:00:00Z</td><td>RPC error: account not found</td></tr>
-<tr id="S23"><th scope="row">S23</th><td>fixture</td><td>fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31</td><td>-</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
-<tr id="S24"><th scope="row">S24</th><td>fixture</td><td>fixture-rpc getAccountInfo</td><td>mint=6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31, encoding=jsonParsed</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
+<tr id="S23"><th scope="row">S23</th><td>fixture</td><td>fixture://coingecko/api/v3/onchain/networks/solana/tokens/AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag</td><td>-</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
+<tr id="S24"><th scope="row">S24</th><td>fixture</td><td>fixture-rpc getAccountInfo</td><td>mint=AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag, encoding=jsonParsed</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
+<tr id="S25"><th scope="row">S25</th><td>fixture</td><td>fixture://coingecko/api/v3/onchain/networks/solana/tokens/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU</td><td>-</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
+<tr id="S26"><th scope="row">S26</th><td>fixture</td><td>fixture-rpc getAccountInfo</td><td>mint=7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU, encoding=jsonParsed</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
+<tr id="S27"><th scope="row">S27</th><td>fixture</td><td>fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31</td><td>-</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
+<tr id="S28"><th scope="row">S28</th><td>fixture</td><td>fixture-rpc getAccountInfo</td><td>mint=6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31, encoding=jsonParsed</td><td>2026-12-02T12:00:00Z</td><td>ok</td></tr>
 
 </tbody></table></div>
 </section>

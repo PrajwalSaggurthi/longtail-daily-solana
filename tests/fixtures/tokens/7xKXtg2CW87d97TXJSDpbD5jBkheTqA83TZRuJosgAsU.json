@@ -1,0 +1,19 @@
+{
+ "data": {
+  "id": "solana_7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+  "type": "token",
+  "attributes": {
+   "address": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+   "name": "Nova",
+   "symbol": "nova",
+   "decimals": 6,
+   "price_usd": "0.01",
+   "fdv_usd": "90000",
+   "market_cap_usd": null,
+   "total_reserve_in_usd": "30000",
+   "volume_usd": {
+    "h24": "100000"
+   }
+  }
+ }
+}

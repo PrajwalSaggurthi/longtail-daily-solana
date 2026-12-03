@@ -109,6 +109,7 @@ def lookup(cg: Any, rpc: Any, src: Sources, e: Entry) -> None:
     a = _get(r.body, "data", "attributes") if r.ok else None
     if isinstance(a, dict):
         e.price = num(a.get("price_usd")) if num(a.get("price_usd")) is not None else e.price
+        e.token_name = str(a["name"]) if a.get("name") else None
         e.token_reserve = num(a.get("total_reserve_in_usd"))
         e.fdv = num(a.get("fdv_usd")) if num(a.get("fdv_usd")) is not None else e.fdv
     params = {"mint": e.mint, "encoding": "jsonParsed"}

@@ -6,9 +6,10 @@
     "liquidity_floor": 25000.0,
     "wash_ratio": 20.0,
     "young_hours": 12.0,
-    "top_n": 5
+    "top_n": 5,
+    "original_liq_ratio": 5.0
   },
-  "checked_tokens": 11,
+  "checked_tokens": 13,
   "sections": {
     "movers": [
       {
@@ -173,12 +174,53 @@
         ],
         "sources": {
           "pool": "S1",
-          "token": "S23",
-          "rpc": "S24"
+          "token": "S27",
+          "rpc": "S28"
         }
       }
     ],
     "risky": [
+      {
+        "mint": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "name": "nova / SOL",
+        "pool": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+        "pools": 1,
+        "lists": [
+          "new"
+        ],
+        "liquidity_usd": 30000.0,
+        "volume24_usd": 40000.0,
+        "change24_pct": 3.0,
+        "price_usd": 0.01,
+        "fdv_usd": 90000.0,
+        "token_reserve_usd": 30000.0,
+        "pool_created_at": "2026-12-02T09:00:00Z",
+        "pool_age_hours": 3.0,
+        "mint_authority": "tZ9aqZdvut2uketznkmiF6239hQ7RvVc4h2hbkGYH1Wt",
+        "freeze_authority": null,
+        "token_2022": false,
+        "extensions": [],
+        "rpc_error": "",
+        "flags": [
+          {
+            "code": "mint_authority",
+            "text": "Mint authority is live: more supply can be created."
+          },
+          {
+            "code": "very_young",
+            "text": "Pool is 3h old."
+          },
+          {
+            "code": "copycat_name",
+            "text": "copycat name: 2 tokens use symbol NOVA (mints MASi\u20269KTA, 7xKX\u2026gAsU). Signal only, not proof: another token with this symbol has much more liquidity and an older pool, so this one is a possible copycat."
+          }
+        ],
+        "sources": {
+          "pool": "S2",
+          "token": "S25",
+          "rpc": "S26"
+        }
+      },
       {
         "mint": "FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS",
         "name": "RUGZ / SOL",
@@ -323,34 +365,6 @@
     ],
     "healthy": [
       {
-        "mint": "MASi45ub7Qe4ZE36UT5G6cU4ud8Fhhe4deS4F3cw9KTA",
-        "name": "NOVA / SOL",
-        "pool": "b8dLcukC7edhDQ7cn5d4gEYkbUrMWeWQLGsCmrG6dLaY",
-        "pools": 1,
-        "lists": [
-          "trending"
-        ],
-        "liquidity_usd": 480000.0,
-        "volume24_usd": 900000.0,
-        "change24_pct": 12.4,
-        "price_usd": 1.750287,
-        "fdv_usd": 13440000.0,
-        "token_reserve_usd": 528000.0,
-        "pool_created_at": "2026-11-15T20:00:00Z",
-        "pool_age_hours": 400.0,
-        "mint_authority": null,
-        "freeze_authority": null,
-        "token_2022": false,
-        "extensions": [],
-        "rpc_error": "",
-        "flags": [],
-        "sources": {
-          "pool": "S1",
-          "token": "S3",
-          "rpc": "S4"
-        }
-      },
-      {
         "mint": "9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc",
         "name": "DUMP / SOL",
         "pool": "2qz5VMgZfZDmJVZbtXZGmayyHczDvV9T8SVM5jGU5EjL",
@@ -432,6 +446,34 @@
           "pool": "S1",
           "token": "S7",
           "rpc": "S8"
+        }
+      },
+      {
+        "mint": "AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
+        "name": "<script>alert(1)</script> / SOL",
+        "pool": "KZ58sFy76HJ3zrCJq9uUwkuHSAbZdYmM6J4tmCUz5J2h",
+        "pools": 1,
+        "lists": [
+          "trending"
+        ],
+        "liquidity_usd": 40000.0,
+        "volume24_usd": 60000.0,
+        "change24_pct": 5.1,
+        "price_usd": 0.177223,
+        "fdv_usd": 520000.0,
+        "token_reserve_usd": 44000.0,
+        "pool_created_at": "2026-11-28T18:00:00Z",
+        "pool_age_hours": 90.0,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "token_2022": false,
+        "extensions": [],
+        "rpc_error": "",
+        "flags": [],
+        "sources": {
+          "pool": "S1",
+          "token": "S23",
+          "rpc": "S24"
         }
       }
     ]
@@ -648,13 +690,51 @@
     {
       "id": "S23",
       "kind": "fixture",
-      "endpoint": "fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31",
+      "endpoint": "fixture://coingecko/api/v3/onchain/networks/solana/tokens/AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
       "params": {},
       "fetched_at": "2026-12-02T12:00:00Z",
       "status": "ok"
     },
     {
       "id": "S24",
+      "kind": "fixture",
+      "endpoint": "fixture-rpc getAccountInfo",
+      "params": {
+        "mint": "AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
+        "encoding": "jsonParsed"
+      },
+      "fetched_at": "2026-12-02T12:00:00Z",
+      "status": "ok"
+    },
+    {
+      "id": "S25",
+      "kind": "fixture",
+      "endpoint": "fixture://coingecko/api/v3/onchain/networks/solana/tokens/7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+      "params": {},
+      "fetched_at": "2026-12-02T12:00:00Z",
+      "status": "ok"
+    },
+    {
+      "id": "S26",
+      "kind": "fixture",
+      "endpoint": "fixture-rpc getAccountInfo",
+      "params": {
+        "mint": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "encoding": "jsonParsed"
+      },
+      "fetched_at": "2026-12-02T12:00:00Z",
+      "status": "ok"
+    },
+    {
+      "id": "S27",
+      "kind": "fixture",
+      "endpoint": "fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31",
+      "params": {},
+      "fetched_at": "2026-12-02T12:00:00Z",
+      "status": "ok"
+    },
+    {
+      "id": "S28",
       "kind": "fixture",
       "endpoint": "fixture-rpc getAccountInfo",
       "params": {

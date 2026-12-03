@@ -49,6 +49,12 @@ footer{padding-bottom:3rem;color:var(--mut);font-size:.9rem}
 <section id="{{ key }}" aria-labelledby="h-{{ key }}">
 <h2 id="h-{{ key }}">{{ title }}</h2>
 <p class="desc">{{ desc }}</p>
+{% if key == "risky" and copycats %}<div id="copycats">
+<h3>Copycats</h3>
+<p class="desc">Different tokens in this edition sharing a symbol or name. A signal that a name may be borrowed, not proof: tickers are reused legitimately.</p>
+<ul>{% for e in copycats %}<li>{{ e.name }} <code title="{{ e.mint }}">{{ short_mint(e.mint) }}</code>: {% for code, text in e.flags if code == "copycat_name" %}{{ flag_html(e, code, text) }}{% endfor %}</li>
+{% endfor %}</ul>
+</div>{% endif %}
 {% for e in entries %}
 <article>
 <h3>{{ e.name }}</h3>
@@ -69,7 +75,7 @@ Token-2022: {{ "yes" if e.rpc.token_2022 else "no" }}{% if e.rpc.extensions %} (
 {% else %}
 <p class="mut">On-chain authority checks: not available ({{ e.rpc_error or "not run for this token" }}){% if e.rpc_src %} <a class="src" href="#{{ e.rpc_src }}">[{{ e.rpc_src }}]</a>{% endif %}.</p>
 {% endif %}
-{% if e.flags %}<ul class="flags">{% for code, text in e.flags %}<li><strong>{{ code|replace("_", " ") }}</strong>: {{ text }}</li>{% endfor %}</ul>
+{% if e.flags %}<ul class="flags">{% for code, text in e.flags %}<li><strong>{{ code|replace("_", " ") }}</strong>: {{ flag_html(e, code, text) }}</li>{% endfor %}</ul>
 {% elif e.rpc %}<p class="ok">No red flags raised.</p>{% endif %}
 </article>
 {% else %}
@@ -86,6 +92,7 @@ Token-2022: {{ "yes" if e.rpc.token_2022 else "no" }}{% if e.rpc.extensions %} (
 <li><strong>Very young under {{ th.young_hours|int }}h.</strong> Almost no price history; easy to misread.</li>
 <li><strong>Mint authority live / freeze authority set.</strong> The issuer can still create supply or freeze holders. Read from the token mint account via Solana RPC (getAccountInfo, jsonParsed).</li>
 <li><strong>Token-2022 extensions</strong> permanentDelegate, transferHook and transferFeeConfig can move or tax holder funds, so they are flagged.</li>
+<li><strong>Copycat name.</strong> Two or more different base-token mints in this edition share a symbol or a token name (case-insensitive, trimmed). Only base tokens are compared, so SOL or USDC as a quote token never matches. If one has at least {{ th.original_liq_ratio|int }}x the liquidity of the next and the oldest pool it is labelled likely original and the others possible copycat. A signal, not an accusation.</li>
 <li><strong>Healthiest</strong> means on-chain facts were fetched and no flag was raised, ranked by liquidity. It does not mean safe.</li>
 </ul>
 </section>

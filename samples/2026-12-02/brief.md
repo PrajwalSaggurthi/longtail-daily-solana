@@ -57,15 +57,34 @@ Biggest 24h price moves among pools with at least the liquidity floor.
 - Liquidity: $90,000 [S1]
 - 24h volume: $120,000 [S1]
 - 24h change: +20.3% [S1]
-- Price: $0.861538 [S23]
-- FDV: $540,000 [S23]
+- Price: $0.861538 [S27]
+- FDV: $540,000 [S27]
 - Pool age: 3d [S1]
-- Mint authority: none; freeze authority: none; Token-2022: yes (transferFeeConfig) [S24]
+- Mint authority: none; freeze authority: none; Token-2022: yes (transferFeeConfig) [S28]
 - FLAG: Token-2022 extension transferFeeConfig is enabled.
 
 ## New and risky
 
 Pools from the new-pools list that trip at least one red flag. A flag is a reason to look closer, not a verdict.
+
+### Copycats
+
+Different tokens in this edition sharing a symbol or name. A signal that a name may be borrowed, not proof: tickers are reused legitimately.
+
+- nova / SOL (`7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU`): copycat name: 2 tokens use symbol NOVA (mints MASi…9KTA [S1], 7xKX…gAsU [S2]). Signal only, not proof: another token with this symbol has much more liquidity and an older pool, so this one is a possible copycat.
+
+### nova / SOL
+- Mint: `7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU`
+- Liquidity: $30,000 [S2]
+- 24h volume: $40,000 [S2]
+- 24h change: +3.0% [S2]
+- Price: $0.01 [S25]
+- FDV: $90,000 [S25]
+- Pool age: 3h [S2]
+- Mint authority: LIVE; freeze authority: none; Token-2022: no [S26]
+- FLAG: Mint authority is live: more supply can be created.
+- FLAG: Pool is 3h old.
+- FLAG: copycat name: 2 tokens use symbol NOVA (mints MASi…9KTA [S1], 7xKX…gAsU [S2]). Signal only, not proof: another token with this symbol has much more liquidity and an older pool, so this one is a possible copycat.
 
 ### RUGZ / SOL
 - Mint: `FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS` (2 pools, deepest shown)
@@ -117,16 +136,6 @@ Pools from the new-pools list that trip at least one red flag. A flag is a reaso
 
 Tokens with on-chain authority facts fetched and no red flag raised. This is the absence of known flags, not a safety guarantee.
 
-### NOVA / SOL
-- Mint: `MASi45ub7Qe4ZE36UT5G6cU4ud8Fhhe4deS4F3cw9KTA`
-- Liquidity: $480,000 [S1]
-- 24h volume: $900,000 [S1]
-- 24h change: +12.4% [S1]
-- Price: $1.75 [S3]
-- FDV: $13,440,000 [S3]
-- Pool age: 17d [S1]
-- Mint authority: none; freeze authority: none; Token-2022: no [S4]
-
 ### DUMP / SOL
 - Mint: `9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc`
 - Liquidity: $120,000 [S1]
@@ -157,6 +166,16 @@ Tokens with on-chain authority facts fetched and no red flag raised. This is the
 - Pool age: 4d [S1]
 - Mint authority: none; freeze authority: none; Token-2022: no [S8]
 
+### script alert(1) /script  / SOL
+- Mint: `AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag`
+- Liquidity: $40,000 [S1]
+- 24h volume: $60,000 [S1]
+- 24h change: +5.1% [S1]
+- Price: $0.177223 [S23]
+- FDV: $520,000 [S23]
+- Pool age: 4d [S1]
+- Mint authority: none; freeze authority: none; Token-2022: no [S24]
+
 ## Method
 
 - Liquidity floor for Movers and the thin-liquidity flag: $25,000. Below it, percentage moves are mostly noise.
@@ -164,7 +183,8 @@ Tokens with on-chain authority facts fetched and no red flag raised. This is the
 - Very young: pool under 12h old. Little history, easy to misread.
 - Mint authority live / freeze authority set: the issuer can still mint or freeze. Read from the mint account via Solana RPC.
 - Token-2022 extensions permanentDelegate, transferHook, transferFeeConfig: can move or tax holder funds.
-- Candidates: trending and new pools are merged per mint; 11 of them got token and RPC lookups, including every token shown above. Others are not shown.
+- Candidates: trending and new pools are merged per mint; 13 of them got token and RPC lookups, including every token shown above. Others are not shown.
+- Copycat name: two or more different base-token mints in the edition share a symbol or a token name (case-insensitive, trimmed). Only base tokens are compared, so SOL or USDC as a quote token never matches. If one has at least 5x the liquidity of the next and the oldest pool it is labelled likely original and the rest possible copycat. This is a signal, not an accusation.
 - Healthiest: on-chain facts fetched and zero flags. Ranked by liquidity.
 
 ## Sources
@@ -193,8 +213,12 @@ Tokens with on-chain authority facts fetched and no red flag raised. This is the
 | S20 | fixture | fixture-rpc getAccountInfo | mint=9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
 | S21 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/kZahsxwE6JzGRSiVULwux2 | - | 2026-12-02T12:00:00Z | ok |
 | S22 | fixture | fixture-rpc getAccountInfo | mint=kZahsxwE6JzGRSiVULwux293UnqztXeY15SuawWVGs7F, encoding=jsonParsed | 2026-12-02T12:00:00Z | RPC error: account not found |
-| S23 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8B | - | 2026-12-02T12:00:00Z | ok |
-| S24 | fixture | fixture-rpc getAccountInfo | mint=6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
+| S23 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/AnijQAHy9WFp7SyYBjvFBn | - | 2026-12-02T12:00:00Z | ok |
+| S24 | fixture | fixture-rpc getAccountInfo | mint=AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
+| S25 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/7xKXtg2CW87d97TXJSDpbD | - | 2026-12-02T12:00:00Z | ok |
+| S26 | fixture | fixture-rpc getAccountInfo | mint=7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
+| S27 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8B | - | 2026-12-02T12:00:00Z | ok |
+| S28 | fixture | fixture-rpc getAccountInfo | mint=6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
 
 ---
 

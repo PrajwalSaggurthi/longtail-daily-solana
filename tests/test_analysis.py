@@ -104,3 +104,62 @@ def test_merge_counts_pools_per_mint():
     a.pool, b.pool = "p1", "p2"
     (m,) = merge_pools([[a], [b]])
     assert m.pools == 2 and m.liquidity == 99
+
+
+def cc(*es):
+    annotate(list(es), TH, NOW)
+    return {e.mint: [t for c, t in e.flags if c == "copycat_name"] for e in es}
+
+
+def pair(n1="PQC / SOL", n2="PQC / SOL", l1=500_000, l2=20_000, **kw):
+    a = mk(n1, liq=l1, mint="AAAA1111bbbbCCCC", **kw)
+    b = mk(n2, liq=l2, mint="DDDD2222eeeeFFFF", **kw)
+    a.created_at, b.created_at = "2026-11-01T00:00:00Z", "2026-12-02T00:00:00Z"
+    return a, b
+
+
+def test_copycat_same_symbol_flags_both_with_roles():
+    a, b = pair()
+    r = cc(a, b)
+    assert "2 tokens use symbol PQC (mints AAAA…CCCC, DDDD…FFFF)" in r[a.mint][0]
+    assert "likely original" in r[a.mint][0] and "possible copycat" in r[b.mint][0]
+    assert "not proof" in r[b.mint][0]
+
+
+def test_copycat_symbol_case_and_whitespace_insensitive():
+    a, b = pair("PQC / SOL", " pqc  / USDC")
+    assert all(cc(a, b).values())
+
+
+def test_copycat_same_token_name_different_case():
+    a, b = pair("AAA / SOL", "BBB / SOL")
+    a.token_name, b.token_name = "Pay Quick Coin", " pay quick coin "
+    r = cc(a, b)
+    assert "use name Pay Quick Coin" in r[a.mint][0] and r[b.mint]
+
+
+def test_copycat_no_roles_when_liquidity_similar():
+    a, b = pair(l1=30_000, l2=20_000)
+    r = cc(a, b)
+    assert r[a.mint] and "original" not in r[a.mint][0] and "copycat" not in r[b.mint][0].split("copycat name")[1]
+
+
+def test_copycat_not_for_quote_tokens_or_same_mint():
+    a, b = mk("AAA / SOL", mint="M1"), mk("BBB / SOL", mint="M2")
+    c = mk("CCC / USDC", mint="M3")
+    assert not any(cc(a, b, c).values())
+    d = mk("PQC / SOL", mint="M4")
+    assert not any(cc(d).values())
+
+
+def test_copycat_parse_pool_uses_base_symbol_only():
+    def item(name, mint):
+        return {"attributes": {"name": name}, "relationships": {"base_token": {"data": {"id": "solana_" + mint}}}}
+    x = parse_pool(item("AAA / SOL", "6jvRxZjKfGmK3WCBJV1HQNcMG3yLEPC1NR6XJZiDGZr1"), "S1", "new")
+    y = parse_pool(item("BBB / SOL", "5pZzb6ja5ppXHt5wHGoqEFpiWYwR5XkKr3ghiD5fANHi"), "S1", "new")
+    assert not any(cc(x, y).values())
+
+
+def test_copycat_label_sanitised():
+    a, b = pair("<b>x / SOL", "<B>X / SOL")
+    assert "<" not in cc(a, b)[a.mint][0]

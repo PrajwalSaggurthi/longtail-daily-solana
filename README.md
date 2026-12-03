@@ -41,6 +41,18 @@ Environment variable names only (values are never printed or stored):
 - `COINGECKO_API_PLAN`: `pro` for the Pro base URL and header; anything else means demo.
 - `SOLANA_RPC_URL`: JSON-RPC endpoint; defaults to the public mainnet-beta endpoint (rate limited).
 
+## Checks
+
+| Flag | Rule | Source |
+|---|---|---|
+| mint authority | Mint authority is live | Solana RPC |
+| freeze authority | Freeze authority is set | Solana RPC |
+| risky extension | Token-2022 `permanentDelegate`, `transferHook` or `transferFeeConfig` | Solana RPC |
+| thin liquidity | Pool liquidity under $25,000 | CoinGecko pools |
+| wash like | 24h volume at least 20x liquidity | CoinGecko pools |
+| very young | Pool under 12h old | CoinGecko pools |
+| copycat name | Two or more different base-token mints in the edition share a symbol or token name (case-insensitive, trimmed). Quote tokens such as SOL or USDC are never compared. If one has at least 5x the liquidity of the next and the oldest pool it is labelled "likely original" and the rest "possible copycat". A signal, not an accusation: tickers are reused legitimately. | CoinGecko pools and token lookups |
+
 ## Limitations
 
 - Heuristics, not verdicts. Thresholds (liquidity floor $25,000, wash-like 20x volume/liquidity, very young under 12h) are in the Method section and in `brief/analyze.py`.

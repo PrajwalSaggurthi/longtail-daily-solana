@@ -62,3 +62,17 @@ def test_mints_shortened_with_full_mint_in_title_and_appendix(edition):
     assert f'<code title="{m}">{m[:4]}…{m[-4:]}</code>' in html
     assert f"<td><code>{m}</code></td>" in html
     assert 'rel="icon"' in html
+
+
+def test_copycats_subsection_and_links(edition):
+    html = (edition / "index.html").read_text()
+    md = (edition / "brief.md").read_text()
+    assert 'id="copycats"' in html and "### Copycats" in md
+    r = md.index("## New and risky")
+    assert r < md.index("### Copycats") < md.index("### ", md.index("### Copycats") + 5) < md.index("## Healthiest")
+    assert "copycat name: 2 tokens use symbol NOVA" in md and "possible copycat" in md and "likely original" in md
+    assert re.search(r"7xKX…gAsU \[S\d+\]", md)
+    assert re.search(r'href="#S\d+"[^>]*>7xKX…gAsU</a>', html)
+    d = json.loads((edition / "data.json").read_text())
+    flagged = [e["name"] for v in d["sections"].values() for e in v if any(f["code"] == "copycat_name" for f in e["flags"])]
+    assert "nova / SOL" in flagged
