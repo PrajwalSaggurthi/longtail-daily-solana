@@ -14,7 +14,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 open out/2026-12-02/index.html
 ```
 
-That uses synthetic fixtures: no network, no keys. A committed example is in `samples/2026-12-02/`. For a live edition set the environment below and run `.venv/bin/python -m brief build [--date YYYY-MM-DD] [--limit N] [--cache]`. Output goes to `out/YYYY-MM-DD/` (`index.html`, `brief.md`, `data.json`). Tests: `.venv/bin/python -m pytest`.
+That uses synthetic fixtures: no network, no keys. A committed example is in `samples/2026-12-02/`. For a live edition set the environment below and run `.venv/bin/python -m brief build [--date YYYY-MM-DD] [--limit N] [--cache]`. Output goes to `out/YYYY-MM-DD/` (`index.html`, `brief.md`, `data.json`). Tests: `.venv/bin/python -m pytest`. Demo script and form answers: `docs/`.
 
 ## How we use the CoinGecko API
 
