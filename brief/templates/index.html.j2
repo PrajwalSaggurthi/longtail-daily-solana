@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230b5cad%27/%3E%3Cpath d=%27M4 4v8h8%27 stroke=%27white%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E">
 <title>Long Tail Daily - {{ date }}</title>
 <meta name="description" content="Daily brief on small-cap Solana tokens: movers, new and risky pools, healthiest long-tail.">
 <style>
@@ -15,6 +16,7 @@ header{padding-top:2rem}
 h1{font-size:1.9rem;margin:.2rem 0}
 h2{margin-top:2.5rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}
 h3{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
+#sources h3{margin:1rem 0 .4rem}
 p.lead,p.desc,.mut{color:var(--mut)}
 .banner{background:var(--badbg);border-left:4px solid var(--bad);padding:.6rem .9rem;margin:1rem 0}
 a{color:var(--acc)} a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -24,6 +26,7 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.4
 dt{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
 dd{margin:0;font-weight:600}
 code{font-size:.85rem;overflow-wrap:anywhere}
+article code{white-space:nowrap}
 ul.flags{margin:.7rem 0 0;padding-left:1.2rem;color:var(--bad)}
 .ok{color:var(--ok)}
 table{border-collapse:collapse;width:100%;font-size:.85rem}
@@ -49,7 +52,7 @@ footer{padding-bottom:3rem;color:var(--mut);font-size:.9rem}
 {% for e in entries %}
 <article>
 <h3>{{ e.name }}</h3>
-<code>{{ e.mint }}</code>
+<code title="{{ e.mint }}">{{ short_mint(e.mint) }}</code>{% if e.pools > 1 %} <span class="mut">{{ e.pools }} pools (deepest shown)</span>{% endif %}
 <dl>
 <div><dt>Liquidity</dt><dd>{{ fact(e.liquidity, fmt_usd, e.pool_src) }}</dd></div>
 <div><dt>24h volume</dt><dd>{{ fact(e.volume24, fmt_usd, e.pool_src) }}</dd></div>
@@ -77,7 +80,7 @@ Token-2022: {{ "yes" if e.rpc.token_2022 else "no" }}{% if e.rpc.extensions %} (
 <section id="method" aria-labelledby="h-method">
 <h2 id="h-method">Method</h2>
 <ul>
-<li><strong>Candidates.</strong> Trending and new Solana pools are merged per token (deepest pool kept). {{ checked }} tokens got token and RPC lookups; the rest are judged on pool data only and say so.</li>
+<li><strong>Candidates.</strong> Trending and new Solana pools are merged per token (deepest pool kept, pool count shown). {{ checked }} tokens got token and RPC lookups, including every token shown above.</li>
 <li><strong>Liquidity floor ${{ "{:,.0f}".format(th.liquidity_floor) }}.</strong> Below it, a large percentage move is mostly noise from a few small trades. Movers need the floor; thinner pools get a thin-liquidity flag.</li>
 <li><strong>Wash-like at {{ th.wash_ratio|int }}x.</strong> 24h volume at least {{ th.wash_ratio|int }}x pool liquidity is rare for real trading and a common wash-trading pattern.</li>
 <li><strong>Very young under {{ th.young_hours|int }}h.</strong> Almost no price history; easy to misread.</li>
@@ -88,6 +91,14 @@ Token-2022: {{ "yes" if e.rpc.token_2022 else "no" }}{% if e.rpc.extensions %} (
 </section>
 <section id="sources" aria-labelledby="h-sources">
 <h2 id="h-sources">Sources</h2>
+{% if mints %}<h3>Token mints</h3>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Token</th><th scope="col">Full mint</th></tr></thead>
+<tbody>
+{% for e in mints %}<tr><th scope="row">{{ e.name }}</th><td><code>{{ e.mint }}</code></td></tr>
+{% endfor %}
+</tbody></table></div>
+<h3>Fetches</h3>{% endif %}
 <p class="desc">Every fetch behind this edition. Times are UTC.</p>
 <div class="scroll"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Kind</th><th scope="col">Endpoint</th><th scope="col">Params</th><th scope="col">fetched_at</th><th scope="col">Status</th></tr></thead>

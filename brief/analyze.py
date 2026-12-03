@@ -44,6 +44,7 @@ class Entry:
     rpc_src: str | None = None
     rpc_error: str = ""
     flags: list[tuple[str, str]] = field(default_factory=list)
+    pools: int = 1  # distinct pools seen for this base token
 
 
 def age_hours(created_at: str | None, now: datetime) -> float | None:

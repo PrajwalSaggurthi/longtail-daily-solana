@@ -9,7 +9,7 @@ Small-cap Solana tokens, from CoinGecko on-chain data and Solana RPC. Numbers ca
 Biggest 24h price moves among pools with at least the liquidity floor.
 
 ### RUGZ / SOL
-- Mint: `FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS`
+- Mint: `FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS` (2 pools, deepest shown)
 - Liquidity: $80,000 [S1]
 - 24h volume: $250,000 [S1]
 - 24h change: +320.0% [S1]
@@ -57,15 +57,27 @@ Biggest 24h price moves among pools with at least the liquidity floor.
 - Liquidity: $90,000 [S1]
 - 24h volume: $120,000 [S1]
 - 24h change: +20.3% [S1]
-- Price: $0.861538 [S25]
-- FDV: $540,000 [S25]
+- Price: $0.861538 [S23]
+- FDV: $540,000 [S23]
 - Pool age: 3d [S1]
-- Mint authority: none; freeze authority: none; Token-2022: yes (transferFeeConfig) [S26]
+- Mint authority: none; freeze authority: none; Token-2022: yes (transferFeeConfig) [S24]
 - FLAG: Token-2022 extension transferFeeConfig is enabled.
 
 ## New and risky
 
 Pools from the new-pools list that trip at least one red flag. A flag is a reason to look closer, not a verdict.
+
+### RUGZ / SOL
+- Mint: `FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS` (2 pools, deepest shown)
+- Liquidity: $80,000 [S1]
+- 24h volume: $250,000 [S1]
+- 24h change: +320.0% [S1]
+- Price: $0.288321 [S11]
+- FDV: $2,240,000 [S11]
+- Pool age: 60h [S1]
+- Mint authority: LIVE; freeze authority: SET; Token-2022: no [S12]
+- FLAG: Mint authority is live: more supply can be created.
+- FLAG: Freeze authority is set: holder accounts can be frozen.
 
 ### BABY / SOL
 - Mint: `6jvRxZjKfGmK3WCBJV1HQNcMG3yLEPC1NR6XJZiDGZr1`
@@ -145,16 +157,6 @@ Tokens with on-chain authority facts fetched and no red flag raised. This is the
 - Pool age: 4d [S1]
 - Mint authority: none; freeze authority: none; Token-2022: no [S8]
 
-### script alert(1) /script  / SOL
-- Mint: `AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag`
-- Liquidity: $40,000 [S1]
-- 24h volume: $60,000 [S1]
-- 24h change: +5.1% [S1]
-- Price: $0.177223 [S23]
-- FDV: $520,000 [S23]
-- Pool age: 4d [S1]
-- Mint authority: none; freeze authority: none; Token-2022: no [S24]
-
 ## Method
 
 - Liquidity floor for Movers and the thin-liquidity flag: $25,000. Below it, percentage moves are mostly noise.
@@ -162,7 +164,7 @@ Tokens with on-chain authority facts fetched and no red flag raised. This is the
 - Very young: pool under 12h old. Little history, easy to misread.
 - Mint authority live / freeze authority set: the issuer can still mint or freeze. Read from the mint account via Solana RPC.
 - Token-2022 extensions permanentDelegate, transferHook, transferFeeConfig: can move or tax holder funds.
-- Candidates: trending and new pools are merged per mint; 12 of them got token and RPC lookups. Others show flags from pool data only.
+- Candidates: trending and new pools are merged per mint; 11 of them got token and RPC lookups, including every token shown above. Others are not shown.
 - Healthiest: on-chain facts fetched and zero flags. Ranked by liquidity.
 
 ## Sources
@@ -191,10 +193,8 @@ Tokens with on-chain authority facts fetched and no red flag raised. This is the
 | S20 | fixture | fixture-rpc getAccountInfo | mint=9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
 | S21 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/kZahsxwE6JzGRSiVULwux2 | - | 2026-12-02T12:00:00Z | ok |
 | S22 | fixture | fixture-rpc getAccountInfo | mint=kZahsxwE6JzGRSiVULwux293UnqztXeY15SuawWVGs7F, encoding=jsonParsed | 2026-12-02T12:00:00Z | RPC error: account not found |
-| S23 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/AnijQAHy9WFp7SyYBjvFBn | - | 2026-12-02T12:00:00Z | ok |
-| S24 | fixture | fixture-rpc getAccountInfo | mint=AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
-| S25 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8B | - | 2026-12-02T12:00:00Z | ok |
-| S26 | fixture | fixture-rpc getAccountInfo | mint=6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
+| S23 | fixture | fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8B | - | 2026-12-02T12:00:00Z | ok |
+| S24 | fixture | fixture-rpc getAccountInfo | mint=6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31, encoding=jsonParsed | 2026-12-02T12:00:00Z | ok |
 
 ---
 

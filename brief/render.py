@@ -40,6 +40,10 @@ def fact(v: float | None, fmt, sid: str | None) -> Markup:
     return Markup("n/a") if v is None else _link(fmt(v), sid)
 
 
+def short_mint(m: str) -> str:
+    return f"{m[:4]}\u2026{m[-4:]}" if len(m) > 12 else m
+
+
 def age_text(e: Entry, now) -> str:
     a = age_hours(e.created_at, now)
     return "n/a" if a is None else (f"{a:.0f}h" if a < 72 else f"{a / 24:.0f}d")
@@ -52,7 +56,7 @@ def md_text(s: str) -> str:
 
 def entry_json(e: Entry, now) -> dict:
     return {
-        "mint": e.mint, "name": e.name, "pool": e.pool, "lists": sorted(e.origin),
+        "mint": e.mint, "name": e.name, "pool": e.pool, "pools": e.pools, "lists": sorted(e.origin),
         "liquidity_usd": e.liquidity, "volume24_usd": e.volume24, "change24_pct": e.change24,
         "price_usd": e.price, "fdv_usd": e.fdv, "token_reserve_usd": e.token_reserve,
         "pool_created_at": e.created_at, "pool_age_hours": age_hours(e.created_at, now),
@@ -66,7 +70,8 @@ def entry_json(e: Entry, now) -> dict:
 
 
 def ctx(date: str, sections: dict[str, list[Entry]], th: Thresholds, src: Sources, now, banner: str, checked: int) -> dict:
-    return {"date": date, "sections": [(k, t, d, sections[k]) for k, t, d in SECTIONS], "th": th,
+    mints = list({e.mint: e for v in sections.values() for e in v}.values())
+    return {"date": date, "mints": mints, "sections": [(k, t, d, sections[k]) for k, t, d in SECTIONS], "th": th,
             "sources": src.items, "now": now, "banner": banner, "checked": checked,
             "fmt_usd": fmt_usd, "fmt_price": fmt_price, "fmt_pct": fmt_pct}
 
@@ -74,7 +79,7 @@ def ctx(date: str, sections: dict[str, list[Entry]], th: Thresholds, src: Source
 def render_html(c: dict) -> str:
     env = Environment(loader=FileSystemLoader(Path(__file__).parent / "templates"),
                       autoescape=select_autoescape(["html", "j2"], default=True))
-    env.globals.update(fact=fact, age_text=age_text, empty=EMPTY)
+    env.globals.update(fact=fact, short_mint=short_mint, age_text=age_text, empty=EMPTY)
     return env.get_template("index.html.j2").render(**c)
 
 
@@ -91,7 +96,7 @@ def render_md(c: dict) -> str:
             L += [EMPTY, ""]
         for e in entries:
             L.append(f"### {md_text(e.name)}")
-            L.append(f"- Mint: `{e.mint}`")
+            L.append(f"- Mint: `{e.mint}`" + (f" ({e.pools} pools, deepest shown)" if e.pools > 1 else ""))
             for label, v, f, s in (("Liquidity", e.liquidity, fmt_usd, e.pool_src), ("24h volume", e.volume24, fmt_usd, e.pool_src),
                                    ("24h change", e.change24, fmt_pct, e.pool_src), ("Price", e.price, fmt_price, e.token_src or e.pool_src),
                                    ("FDV", e.fdv, fmt_usd, e.token_src or e.pool_src)):
@@ -113,7 +118,7 @@ def render_md(c: dict) -> str:
           f"- Very young: pool under {th.young_hours:g}h old. Little history, easy to misread.",
           "- Mint authority live / freeze authority set: the issuer can still mint or freeze. Read from the mint account via Solana RPC.",
           "- Token-2022 extensions permanentDelegate, transferHook, transferFeeConfig: can move or tax holder funds.",
-          f"- Candidates: trending and new pools are merged per mint; {c['checked']} of them got token and RPC lookups. Others show flags from pool data only.",
+          f"- Candidates: trending and new pools are merged per mint; {c['checked']} of them got token and RPC lookups, including every token shown above. Others are not shown.",
           "- Healthiest: on-chain facts fetched and zero flags. Ranked by liquidity.", "", "## Sources", "",
           "| id | kind | endpoint | params | fetched_at | status |", "|---|---|---|---|---|---|"]
     for s in c["sources"]:

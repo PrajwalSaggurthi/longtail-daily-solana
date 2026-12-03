@@ -97,3 +97,10 @@ def test_parse_rpc_token2022():
     r = parse_rpc(res)
     assert r.token_2022 and r.freeze_authority == "f" and r.extensions == ["permanentDelegate"]
     assert parse_rpc({"value": None}) is None
+
+
+def test_merge_counts_pools_per_mint():
+    a, b = mk("x", liq=10, mint="M"), mk("x", liq=99, mint="M")
+    a.pool, b.pool = "p1", "p2"
+    (m,) = merge_pools([[a], [b]])
+    assert m.pools == 2 and m.liquidity == 99

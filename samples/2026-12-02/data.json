@@ -8,14 +8,16 @@
     "young_hours": 12.0,
     "top_n": 5
   },
-  "checked_tokens": 12,
+  "checked_tokens": 11,
   "sections": {
     "movers": [
       {
         "mint": "FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS",
         "name": "RUGZ / SOL",
         "pool": "7XhS4D5EVB8Nf471dAb7Qg25xEgRAhHPfQX88wYWXXL6",
+        "pools": 2,
         "lists": [
+          "new",
           "trending"
         ],
         "liquidity_usd": 80000.0,
@@ -51,6 +53,7 @@
         "mint": "VKf58ZTBqNAYT3j5qcdsyuMNmPfYetW5v6JXmj54omLi",
         "name": "PIXL / SOL",
         "pool": "dkuVKnRyjP2WPBg8Y4ErK9pGSSxY6BVScJy9uUxcJnTP",
+        "pools": 1,
         "lists": [
           "trending"
         ],
@@ -78,6 +81,7 @@
         "mint": "9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc",
         "name": "DUMP / SOL",
         "pool": "2qz5VMgZfZDmJVZbtXZGmayyHczDvV9T8SVM5jGU5EjL",
+        "pools": 1,
         "lists": [
           "trending"
         ],
@@ -105,6 +109,7 @@
         "mint": "6jvRxZjKfGmK3WCBJV1HQNcMG3yLEPC1NR6XJZiDGZr1",
         "name": "BABY / SOL",
         "pool": "6Hu6ASe3S2LLhF6eawqAjznsyfRqMoYAKogiA3uvnzZh",
+        "pools": 1,
         "lists": [
           "new"
         ],
@@ -141,6 +146,7 @@
         "mint": "6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31",
         "name": "TAX / SOL",
         "pool": "2oZcDZXGV7juiUjYbvySZLmEFNDvynoh9SP4v915hpyH",
+        "pools": 1,
         "lists": [
           "trending"
         ],
@@ -167,16 +173,55 @@
         ],
         "sources": {
           "pool": "S1",
-          "token": "S25",
-          "rpc": "S26"
+          "token": "S23",
+          "rpc": "S24"
         }
       }
     ],
     "risky": [
       {
+        "mint": "FA6CAFjF1YveCHK1ATbQgdM9mwZgikp4WzxrxktcSSSS",
+        "name": "RUGZ / SOL",
+        "pool": "7XhS4D5EVB8Nf471dAb7Qg25xEgRAhHPfQX88wYWXXL6",
+        "pools": 2,
+        "lists": [
+          "new",
+          "trending"
+        ],
+        "liquidity_usd": 80000.0,
+        "volume24_usd": 250000.0,
+        "change24_pct": 320.0,
+        "price_usd": 0.288321,
+        "fdv_usd": 2240000.0,
+        "token_reserve_usd": 88000.0,
+        "pool_created_at": "2026-11-30T00:00:00Z",
+        "pool_age_hours": 60.0,
+        "mint_authority": "NpHXvmBa2EaQAmb2qaLix6mwHaQBPrFbbrZNhFgtsqwD",
+        "freeze_authority": "tGuSptFDaYPo22sJXHDmfPVtoPQ6F7FXDNEXgzgv1XiP",
+        "token_2022": false,
+        "extensions": [],
+        "rpc_error": "",
+        "flags": [
+          {
+            "code": "mint_authority",
+            "text": "Mint authority is live: more supply can be created."
+          },
+          {
+            "code": "freeze_authority",
+            "text": "Freeze authority is set: holder accounts can be frozen."
+          }
+        ],
+        "sources": {
+          "pool": "S1",
+          "token": "S11",
+          "rpc": "S12"
+        }
+      },
+      {
         "mint": "6jvRxZjKfGmK3WCBJV1HQNcMG3yLEPC1NR6XJZiDGZr1",
         "name": "BABY / SOL",
         "pool": "6Hu6ASe3S2LLhF6eawqAjznsyfRqMoYAKogiA3uvnzZh",
+        "pools": 1,
         "lists": [
           "new"
         ],
@@ -213,6 +258,7 @@
         "mint": "paHQ9fuhZJy8nQFYzyYS2B1YkVSLoATPRM8vN1MqNvS8",
         "name": "FRSH / SOL",
         "pool": "Dn1zpKHQ5SRxe5QUqJw4J74vjKhAGJUZMDrQsUy2tqhS",
+        "pools": 1,
         "lists": [
           "new"
         ],
@@ -245,6 +291,7 @@
         "mint": "5pZzb6ja5ppXHt5wHGoqEFpiWYwR5XkKr3ghiD5fANHi",
         "name": "WASH / SOL",
         "pool": "pmLgd91X4YJk7mEkYKnaKWWWr8zcDL6X2KW5uZVJREE5",
+        "pools": 1,
         "lists": [
           "new"
         ],
@@ -279,6 +326,7 @@
         "mint": "MASi45ub7Qe4ZE36UT5G6cU4ud8Fhhe4deS4F3cw9KTA",
         "name": "NOVA / SOL",
         "pool": "b8dLcukC7edhDQ7cn5d4gEYkbUrMWeWQLGsCmrG6dLaY",
+        "pools": 1,
         "lists": [
           "trending"
         ],
@@ -306,6 +354,7 @@
         "mint": "9bAaZ2xVrCf1rtACAXgo8c4MkaacXsr7yc4GDJ3r7ZVc",
         "name": "DUMP / SOL",
         "pool": "2qz5VMgZfZDmJVZbtXZGmayyHczDvV9T8SVM5jGU5EjL",
+        "pools": 1,
         "lists": [
           "trending"
         ],
@@ -333,6 +382,7 @@
         "mint": "cEo64oTVgq9ixKY4c9BXTNKLHppiHSiGLXcjS8BiB5EZ",
         "name": "OKAY / SOL",
         "pool": "ztYcFVNqVU9cDG6CNc6MGQHtdDy2pxTRTpaERJNq4YJd",
+        "pools": 1,
         "lists": [
           "new"
         ],
@@ -360,6 +410,7 @@
         "mint": "VKf58ZTBqNAYT3j5qcdsyuMNmPfYetW5v6JXmj54omLi",
         "name": "PIXL / SOL",
         "pool": "dkuVKnRyjP2WPBg8Y4ErK9pGSSxY6BVScJy9uUxcJnTP",
+        "pools": 1,
         "lists": [
           "trending"
         ],
@@ -381,33 +432,6 @@
           "pool": "S1",
           "token": "S7",
           "rpc": "S8"
-        }
-      },
-      {
-        "mint": "AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
-        "name": "<script>alert(1)</script> / SOL",
-        "pool": "KZ58sFy76HJ3zrCJq9uUwkuHSAbZdYmM6J4tmCUz5J2h",
-        "lists": [
-          "trending"
-        ],
-        "liquidity_usd": 40000.0,
-        "volume24_usd": 60000.0,
-        "change24_pct": 5.1,
-        "price_usd": 0.177223,
-        "fdv_usd": 520000.0,
-        "token_reserve_usd": 44000.0,
-        "pool_created_at": "2026-11-28T18:00:00Z",
-        "pool_age_hours": 90.0,
-        "mint_authority": null,
-        "freeze_authority": null,
-        "token_2022": false,
-        "extensions": [],
-        "rpc_error": "",
-        "flags": [],
-        "sources": {
-          "pool": "S1",
-          "token": "S23",
-          "rpc": "S24"
         }
       }
     ]
@@ -624,32 +648,13 @@
     {
       "id": "S23",
       "kind": "fixture",
-      "endpoint": "fixture://coingecko/api/v3/onchain/networks/solana/tokens/AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
-      "params": {},
-      "fetched_at": "2026-12-02T12:00:00Z",
-      "status": "ok"
-    },
-    {
-      "id": "S24",
-      "kind": "fixture",
-      "endpoint": "fixture-rpc getAccountInfo",
-      "params": {
-        "mint": "AnijQAHy9WFp7SyYBjvFBnUZSNTDPM6oQ2NcWVn2RNag",
-        "encoding": "jsonParsed"
-      },
-      "fetched_at": "2026-12-02T12:00:00Z",
-      "status": "ok"
-    },
-    {
-      "id": "S25",
-      "kind": "fixture",
       "endpoint": "fixture://coingecko/api/v3/onchain/networks/solana/tokens/6fwF5Hx8W1NcTJg93anG8BH4CDLhLaqEKVZkCJPt2H31",
       "params": {},
       "fetched_at": "2026-12-02T12:00:00Z",
       "status": "ok"
     },
     {
-      "id": "S26",
+      "id": "S24",
       "kind": "fixture",
       "endpoint": "fixture-rpc getAccountInfo",
       "params": {

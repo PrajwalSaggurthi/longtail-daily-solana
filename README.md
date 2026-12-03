@@ -44,7 +44,7 @@ Environment variable names only (values are never printed or stored):
 ## Limitations
 
 - Heuristics, not verdicts. Thresholds (liquidity floor $25,000, wash-like 20x volume/liquidity, very young under 12h) are in the Method section and in `brief/analyze.py`.
-- Only the top N candidates get authority checks; other rows say "not run". Only those with checks can be listed as healthiest.
+- Every token shown in a section gets token and RPC lookups (cap 20 distinct tokens, at most 42 calls). A card says "not available" only when a lookup failed or the cap was hit, with the reason.
 - A pool list from CoinGecko is a snapshot; `--date` is a label, the data is whatever was fetched at run time.
 - Authority checks read the mint account only. They do not cover liquidity locks, holder concentration or contract risk.
 - If an endpoint is unavailable the failure is recorded in Sources rather than hidden.

@@ -32,3 +32,33 @@ def test_sections_and_data_json(edition):
     assert {"BABY / SOL", "WASH / SOL"} <= set(names["risky"])
     assert "OKAY / SOL" in names["healthy"] and "BABY / SOL" not in names["healthy"]
     assert "GHST / SOL" not in names["healthy"]  # rpc missing -> unverified, never healthy
+
+
+def test_one_card_per_token_with_pool_count(edition):
+    d = json.loads((edition / "data.json").read_text())
+    for v in d["sections"].values():
+        mints = [e["mint"] for e in v]
+        assert len(mints) == len(set(mints))
+    rugz = d["sections"]["movers"][0]
+    assert rugz["name"] == "RUGZ / SOL" and rugz["pools"] == 2 and rugz["liquidity_usd"] == 80000
+    assert "2 pools" in (edition / "index.html").read_text()
+
+
+def test_all_shown_tokens_are_checked_even_with_small_limit(tmp_path):
+    from brief.build import build
+    from brief.offline import FixtureCG, FixtureRpc
+    from conftest import FIX, NOW
+    out = build("2026-12-02", 1, FixtureCG(FIX), FixtureRpc(FIX), NOW, tmp_path)
+    d = json.loads((out / "data.json").read_text())
+    shown = [e for v in d["sections"].values() for e in v]
+    assert shown and all(e["sources"]["token"] and e["sources"]["rpc"] for e in shown)
+    assert "not run for this token" not in (out / "index.html").read_text()
+
+
+def test_mints_shortened_with_full_mint_in_title_and_appendix(edition):
+    html = (edition / "index.html").read_text()
+    d = json.loads((edition / "data.json").read_text())
+    m = d["sections"]["movers"][0]["mint"]
+    assert f'<code title="{m}">{m[:4]}…{m[-4:]}</code>' in html
+    assert f"<td><code>{m}</code></td>" in html
+    assert 'rel="icon"' in html
